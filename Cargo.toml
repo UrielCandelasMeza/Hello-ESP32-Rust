@@ -1,0 +1,36 @@
+[package]
+name = "hello-esp32-rust"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+esp-hal = { version = "~1.1", features = ["esp32", "unstable"] }
+esp-backtrace = { version = "0.16", features = [
+    "esp32",
+    "panic-handler",
+    "println",
+] }
+
+esp-println = { version = "0.14", features = ["esp32", "auto"] }
+esp-bootloader-esp-idf = { version = "0.5", features = ["esp32"] }
+
+# Devices Libraries
+i2c-character-display = { version = "0.5", features = ["defmt"] }
+embedded-hal = "1.0.0"
+
+[profile.dev]
+# opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 2
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = "s"
+overflow-checks = false
+
+[[bin]]
+name = "hello-esp32-rust"
+test = false
+bench = false
