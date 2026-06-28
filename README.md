@@ -1,61 +1,85 @@
-# Hello ESP32 Rust
+# 🦀 Hello ESP32 Rust ⚙️
 
-Este es un proyecto base para desarrollar aplicaciones en Rust para el microcontrolador ESP32 clásico (arquitectura Xtensa). El proyecto proporciona un punto de partida para compilar y flashear código Rust directamente en la placa ESP32.
+![Rust](https://img.shields.io/badge/rust-%23000000.svg?style=for-the-badge&logo=rust&logoColor=white)
+![ESP32](https://img.shields.io/badge/ESP32-%23E7352C.svg?style=for-the-badge&logo=espressif&logoColor=white)
+![Cargo](https://img.shields.io/badge/cargo-%23000000.svg?style=for-the-badge&logo=rust&logoColor=white)
+![Xtensa](https://img.shields.io/badge/Architecture-Xtensa-%23333333.svg?style=for-the-badge)
 
-## Requisitos Previos
+<p align="center">
+  <strong>Un proyecto base profesional para el desarrollo de aplicaciones embebidas en el microcontrolador ESP32 clásico (arquitectura Xtensa) utilizando Rust.</strong>
+</p>
 
-Para poder compilar y ejecutar código Rust en el ESP32 clásico (Xtensa), necesitas instalar algunas herramientas específicas, ya que la arquitectura Xtensa no está soportada de forma nativa por el compilador estándar de Rust.
+---
 
-### 1. Instalar `espup`
+## 📖 Descripción del Proyecto
 
-`espup` es una herramienta de Espressif para instalar y gestionar el ecosistema de Rust para los procesadores Xtensa (como el ESP32 clásico).
+Este repositorio proporciona un punto de partida sólido y estructurado para compilar, flashear y ejecutar código Rust directamente sobre una placa ESP32. Está configurado para aprovechar al máximo las herramientas del ecosistema `esp-rs`.
 
-Ejecuta el siguiente comando para instalar `espup`:
+## 🛠️ Tecnologías y Herramientas
+
+* **Lenguaje:** [Rust](https://www.rust-lang.org/)
+* **Microcontrolador:** ESP32 (Classic) - Arquitectura Xtensa
+* **Toolchain Management:** `espup`
+* **Flasheo y Monitorización:** `espflash` / `cargo-espflash`
+
+---
+
+## 🚀 Requisitos Previos
+
+Dado que la arquitectura Xtensa no está soportada de forma nativa por el compilador estándar de Rust (basado en el LLVM oficial), es necesario configurar un toolchain específico proporcionado por Espressif.
+
+### 1. Instalación de `espup`
+
+`espup` es la utilidad oficial para instalar y gestionar el ecosistema Rust para los procesadores Xtensa de Espressif.
 
 ```bash
+# Instalar la herramienta espup vía Cargo
 cargo install espup
-```
 
-Una vez instalado, debes instalar el toolchain de Rust para Xtensa ejecutando:
-
-```bash
+# Instalar y configurar el toolchain de Xtensa
 espup install
 ```
 
-**Nota:** Después de la instalación, `espup` generará un archivo de exportación (usualmente `export-esp.sh` en Linux/macOS). Debes cargar estas variables de entorno en tu terminal actual para que Rust sepa dónde encontrar el compilador de Xtensa:
+> **⚠️ Importante:** Tras la instalación, `espup` generará un script con las variables de entorno necesarias (por defecto `export-esp.sh` en Linux/macOS). Debes inyectar ("sourcear") este archivo en tu terminal actual:
+> ```bash
+> . $HOME/export-esp.sh
+> ```
+> *(Se recomienda añadir la línea anterior al archivo `.bashrc` o `.zshrc` de tu usuario para que se cargue automáticamente en cada nueva sesión).*
 
-```bash
-. $HOME/export-esp.sh
-```
+### 2. Instalación de `espflash`
 
-*(Es recomendable añadir este comando a tu archivo `.bashrc` o `.zshrc` para que se cargue automáticamente).*
-
-### 2. Instalar `espflash`
-
-`espflash` es una herramienta que nos permite compilar, flashear el firmware en la placa ESP32 y monitorizar la salida por el puerto serie, todo integrado con Cargo.
-
-Para instalar `cargo-espflash` y la herramienta standalone `espflash`, ejecuta:
+`espflash` es una herramienta robusta, desarrollada en Rust, que facilita el flasheo de firmware compilado hacia las placas ESP32 y nos permite interactuar con su puerto serie.
 
 ```bash
 cargo install cargo-espflash espflash
 ```
 
-## Compilación y Ejecución
+---
 
-Una vez que tengas el toolchain de Xtensa configurado y las herramientas instaladas, puedes compilar y subir el código directamente a tu ESP32.
+## ⚙️ Compilación y Ejecución
 
-Asegúrate de tener tu placa ESP32 conectada a tu ordenador por USB.
+Una vez que el toolchain de Xtensa está configurado y activado, y las herramientas CLI están instaladas, probar el proyecto es un proceso sumamente fluido.
 
-Para compilar, flashear el dispositivo y abrir el monitor serie en un solo comando, simplemente ejecuta en la raíz del proyecto:
+1. Conecta tu placa ESP32 al ordenador mediante un cable USB de datos.
+2. Abre la terminal en el directorio raíz de este proyecto.
+3. Ejecuta el siguiente comando para empaquetar, flashear y monitorizar:
 
 ```bash
 cargo espflash flash --monitor
 ```
 
-Si tienes varios dispositivos conectados, el comando te preguntará a qué puerto serie deseas flashear el código.
+> **Nota:** Este comando compilará el código, detectará tu dispositivo automáticamente, flasheará el binario y por último, abrirá el monitor serie para ver los logs en tiempo real. Si tienes varios puertos serie activos, la herramienta te pedirá interactivamente que selecciones el correcto.
 
-## Estructura del Proyecto
+---
 
-* **`src/main.rs`**: Contiene el punto de entrada de la aplicación y la lógica principal.
-* **`Cargo.toml`**: Archivo de configuración de dependencias de Rust para el proyecto.
-* **`.cargo/config.toml`**: Contiene la configuración específica para indicarle a Cargo que use el target `xtensa-esp32-none-elf` y utilice `espflash` como el runner por defecto.
+## 📁 Estructura del Proyecto
+
+* **`src/main.rs`**: El corazón y punto de entrada de la aplicación. Contiene la lógica principal de inicialización y el bucle de ejecución del microcontrolador.
+* **`Cargo.toml`**: Archivo de configuración donde se definen y gestionan las dependencias (crates) adaptadas para el entorno "embedded" (como `esp-hal`, `esp-backtrace`, etc.).
+* **`.cargo/config.toml`**: Archivo vital de configuración local de Cargo. Indica que se debe utilizar el target de compilación `xtensa-esp32-none-elf` y define a `espflash` como el runner por defecto para el proyecto.
+
+---
+
+<p align="center">
+  <i>Desarrollado para la comunidad de Rust Embedded 🦀</i>
+</p>
