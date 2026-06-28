@@ -38,7 +38,7 @@ fn main() -> ! {
         panic!("Error initializing LCD: {}", e);
     }
 
-    let text: &str = "Hola ESP32!!! \n desde Rust";
+    let text: &str = "Hola ESP32!!!";
 
     write!(lcd, "{}", text).unwrap();
 
